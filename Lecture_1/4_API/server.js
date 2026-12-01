@@ -1,4 +1,5 @@
 const express = require("express");
+
 const app = express();
 
 app.use(express.json());
@@ -8,26 +9,31 @@ let notes = [];
 app.post("/notes", (req, res) => {
   console.log(req.body);
   notes.push(req.body);
-  res.send("Notes Created");
+  res.status(201).json({
+    message: "Note created successfully",
+  });
 });
 
 app.get("/notes", (req, res) => {
-  res.send(notes);
+  res.status(200).json({
+    notes: notes,
+  });
 });
 
 app.delete("/notes/:index", (req, res) => {
-  console.log(req.params); //index of node, that you want to delete
-  console.log(req.params.index);
-
   delete notes[req.params.index];
-  res.send("Node is deleted...");
+  res.status(204).json({
+    message: "Note is deleted",
+  });
 });
 
 app.patch("/notes/:index", (req, res) => {
-  notes[req.params.index].author = req.body.author;
-  res.send("modification done");
+  notes[req.params.index].description = req.body.description;
+  res.status(200).json({
+    message: "note is modified",
+  });
 });
 
 app.listen(3000, () => {
-  console.log("Server is running in 3000 port");
+  console.log("Server is running in port number 3000");
 });

@@ -1,5 +1,5 @@
-const express = require("express");
+// const express = require("express");
 
-const app = express(); // serveer is created
+// const app = express(); // serveer is created
 
-// app.listen(3000); // server start
+// // app.listen(3000); // server start
