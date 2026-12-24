@@ -1,19 +1,12 @@
 /* server start
 server connect db */
 
+require("dotenv").config();
 const app = require("./src/app");
-const mongoose = require("mongoose");
+const connectDB = require("./src/config/database");
 
-function connectToDb() {
-  mongoose
-    .connect(
-      "mongodb+srv://chaubeykavita750_db_user:rink3dw4-Firx.L@cluster0.t5x0wiw.mongodb.net/dbConnection1",
-    )
-    .then(() => console.log("Connected to Database"))
-    .catch((err) => console.log("DB connect failed", err.message));
-}
-connectToDb();
+connectDB();
 
 app.listen(3000, () => {
-  console.log("Server is running on 3000");
+  console.log("Server is running on port 3000");
 });
