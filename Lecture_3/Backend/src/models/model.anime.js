@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
 
 const animeSchema = new mongoose.Schema({
-  anime_name: String,
+  anime_name: { type: String, required: true },
   anime_description: String,
-  anime_episodes: Number,
+  anime_episodes: { type: Number, min: 1 },
 });
 
 // model for performing operation in db

@@ -7,15 +7,19 @@ app.use(cors());
 app.use(express.json());
 
 app.post("/anime", async (req, res) => {
-  const { anime_title, anime_description, anime_episodes } = req.body;
+  try {
+    const { anime_name, anime_description, anime_episodes } = req.body;
 
-  const animes = await animeModel.create({
-    anime_title,
-    anime_description,
-    anime_episodes,
-  });
+    const anime = await animeModel.create({
+      anime_name,
+      anime_description,
+      anime_episodes,
+    });
 
-  res.status(201).json({ message: "Anime is created", animes });
+    res.status(201).json({ message: "Anime is created", anime });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
 });
 
 app.get("/anime", async (req, res) => {
